@@ -1,6 +1,6 @@
 # MediaPipe object tracking subgraph.
 
-type: "ObjectTrackingSubgraph"
+type: "ObjectTrackingSubgraphCpu"
 
 input_stream: "VIDEO:input_video"
 input_stream: "DETECTIONS:new_detections"
@@ -21,9 +21,9 @@ node {
   output_stream: "BOXES:start_pos"
 }
 
-# Subgraph that tracks boxes (see box_tracking.pbtxt).
+# Subgraph that tracks boxes (see box_tracking_cpu.pbtxt).
 node {
-  calculator: "BoxTrackingSubgraph"
+  calculator: "BoxTrackingSubgraphCpu"
   input_stream: "VIDEO:input_video"
   input_stream: "BOXES:start_pos"
   input_stream: "CANCEL_ID:cancel_object_id"
