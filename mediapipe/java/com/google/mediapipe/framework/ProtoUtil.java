@@ -21,7 +21,7 @@ import com.google.protobuf.MessageLite;
 import java.util.NoSuchElementException;
 
 /** Utility functions for translating MediaPipe packet data between languages. */
-final class PacketUtil {
+public final class ProtoUtil {
   /** Records the protobuf type name for a Java Class. */
   public static <T extends MessageLite> void registerTypeName(Class<T> clazz, String typeName) {
     typeNameRegistry.registerTypeName(clazz, typeName);
@@ -43,7 +43,9 @@ final class PacketUtil {
     result.typeName = getTypeName(message.getClass());
     if (result.typeName == null) {
       throw new NoSuchElementException(
-          "Cannot determine the protobuf package name for class: " + message.getClass());
+          "Cannot determine the protobuf type name for class: "
+              + message.getClass()
+              + ". Have you called ProtoUtil.registerTypeName?");
     }
     result.value = message.toByteArray();
     return result;
@@ -54,7 +56,7 @@ final class PacketUtil {
       SerializedMessage serialized, java.lang.Class<T> clazz)
       throws InvalidProtocolBufferException {
     T defaultInstance = Internal.getDefaultInstance(clazz);
-    String expectedType = PacketUtil.getTypeName(defaultInstance.getClass());
+    String expectedType = ProtoUtil.getTypeName(defaultInstance.getClass());
     if (!serialized.typeName.equals(expectedType)) {
       throw new InvalidProtocolBufferException(
           "Message type does not match the expected type. Expected: "
@@ -69,14 +71,14 @@ final class PacketUtil {
         (T)
             defaultInstance
                 .getParserForType()
-                .parseFrom(serialized.value, PacketUtil.getExtensionRegistry());
+                .parseFrom(serialized.value, ProtoUtil.getExtensionRegistry());
     return result;
   }
 
   /** A singleton to find protobuf full type names. */
   static TypeNameRegistry typeNameRegistry = new TypeNameRegistryConcrete();
 
-  private PacketUtil() {}
+  private ProtoUtil() {}
 
   static class SerializedMessage {
     public String typeName;
