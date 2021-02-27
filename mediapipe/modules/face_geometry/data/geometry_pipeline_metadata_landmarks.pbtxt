@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+input_source: FACE_LANDMARK_PIPELINE
 procrustes_landmark_basis { landmark_id: 4 weight: 0.070909939706326 }
 procrustes_landmark_basis { landmark_id: 6 weight: 0.032100144773722 }
 procrustes_landmark_basis { landmark_id: 10 weight: 0.008446550928056 }
