@@ -17,12 +17,3 @@
 package(default_visibility = ["//mediapipe/tasks:internal"])
 
 licenses(["notice"])
-
-py_library(
-    name = "segmenter_options",
-    srcs = ["segmenter_options.py"],
-    deps = [
-        "//mediapipe/tasks/cc/components:segmenter_options_py_pb2",
-        "//mediapipe/tasks/python/core:optional_dependencies",
-    ],
-)
