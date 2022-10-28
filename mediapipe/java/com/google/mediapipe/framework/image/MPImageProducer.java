@@ -12,14 +12,11 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
-
 package com.google.mediapipe.framework.image;
 
-/** Manages internal image data storage. The interface is package-private. */
-interface ImageContainer {
-  /** Returns the properties of the contained image. */
-  ImageProperties getImageProperties();
+/** Lightweight abstraction for an object that produce {@link MPImage} */
+public interface MPImageProducer {
 
-  /** Close the image container and releases the image resource inside. */
-  void close();
+  /** Sets the consumer that receives the {@link MPImage}. */
+  void setMPImageConsumer(MPImageConsumer imageConsumer);
 }
