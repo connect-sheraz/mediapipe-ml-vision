@@ -17,7 +17,7 @@
 import {BaseOptions} from '../../../../tasks/web/core/base_options';
 
 /**
- * The two running modes of a video task.
+ * The two running modes of a vision task.
  * 1) The image mode for processing single image inputs.
  * 2) The video mode for processing decoded frames of a video.
  */

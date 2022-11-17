@@ -17,6 +17,6 @@
 import {EmbedderOptions} from '../../../../tasks/web/core/embedder_options';
 import {VisionTaskOptions} from '../../../../tasks/web/vision/core/vision_task_options';
 
-/** The options for configuring a MediaPipe image embedder task. */
+/** Options for configuring a MediaPipe Image Embedder task. */
 export declare interface ImageEmbedderOptions extends EmbedderOptions,
                                                       VisionTaskOptions {}
