@@ -21,3 +21,18 @@ objc_library(
     srcs = ["sources/MPPBaseOptions.m"],
     hdrs = ["sources/MPPBaseOptions.h"],
 )
+
+objc_library(
+    name = "MPPTaskOptions",
+    srcs = ["sources/MPPTaskOptions.m"],
+    hdrs = ["sources/MPPTaskOptions.h"],
+    deps = [
+        ":MPPBaseOptions",
+    ],
+)
+
+objc_library(
+    name = "MPPTaskResult",
+    srcs = ["sources/MPPTaskResult.m"],
+    hdrs = ["sources/MPPTaskResult.h"],
+)
