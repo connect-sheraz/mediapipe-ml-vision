@@ -34,5 +34,6 @@ py_library(
         "//mediapipe/python:_framework_bindings",
         "//mediapipe/python:packet_creator",
         "//mediapipe/tasks/python/core:optional_dependencies",
+        "//mediapipe/tasks/python/components/containers:audio_record",
     ],
 )
