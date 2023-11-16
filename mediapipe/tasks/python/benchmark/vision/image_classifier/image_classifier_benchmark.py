@@ -14,12 +14,14 @@
 """MediaPipe image classsifier benchmark."""
 
 import argparse
-import time
-import numpy as np
+
 from mediapipe.python._framework_bindings import image
 from mediapipe.tasks.python.core import base_options
 from mediapipe.tasks.python.vision import image_classifier
+from mediapipe.tasks.python.benchmark import benchmark_utils
+from mediapipe.tasks.python.benchmark.vision.core import base_vision_benchmark_api
 
+_MODEL_FILE = 'mobilenet_v2_1.0_224.tflite'
 _IMAGE_FILE = 'burger.jpg'
 
 
@@ -41,27 +43,29 @@ def run(
   Returns:
     The n-th percentile of the inference times.
   """
-  inference_times = []
-
   # Initialize the image classifier
+  default_model_path = benchmark_utils.get_test_data_path(
+      base_vision_benchmark_api.VISION_TEST_DATA_DIR, _MODEL_FILE
+  )
+  model_path = benchmark_utils.get_model_path(model, default_model_path)
   options = image_classifier.ImageClassifierOptions(
       base_options=base_options.BaseOptions(
-          model_asset_path=model, delegate=delegate
+          model_asset_path=model_path, delegate=delegate
       ),
       max_results=1,
   )
-  classifier = image_classifier.ImageClassifier.create_from_options(options)
-  mp_image = image.Image.create_from_file(_IMAGE_FILE)
 
-  for _ in range(n_iterations):
-    start_time_ns = time.time_ns()
-    classifier.classify(mp_image)
-    end_time_ns = time.time_ns()
-    # Convert to milliseconds
-    inference_times.append((end_time_ns - start_time_ns) / 1_000_000)
-
-  classifier.close()
-  return np.percentile(inference_times, percentile)
+  with image_classifier.ImageClassifier.create_from_options(options) as classifier:
+    mp_image = image.Image.create_from_file(
+        benchmark_utils.get_test_data_path(
+            base_vision_benchmark_api.VISION_TEST_DATA_DIR, _IMAGE_FILE
+        )
+    )
+    # Run the benchmark and return the nth percentile of the inference times
+    nth_percentile = base_vision_benchmark_api.nth_percentile(
+        classifier.classify, mp_image, n_iterations, percentile
+    )
+  return nth_percentile
 
 
 def main():
@@ -72,7 +76,7 @@ def main():
       '--model',
       help='Path to image classification model.',
       required=False,
-      default='classifier.tflite',
+      default=None,
   )
   parser.add_argument(
       '--iterations',
