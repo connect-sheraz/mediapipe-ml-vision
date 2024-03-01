@@ -12,15 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-load(
-    "//mediapipe/framework/tool:ios.bzl",
-    "MPP_TASK_MINIMUM_OS_VERSION",
-)
-load("@build_bazel_rules_apple//apple:apple.bzl", "apple_static_xcframework")
-load("@build_bazel_rules_apple//apple:apple_static_library.bzl", "apple_static_library")
-
 package(default_visibility = ["//visibility:public"])
 
 licenses(["notice"])
 
-exports_files(["sources/LlmTaskRunner.swift", "sources/LlmInferenceError.swift"])
+exports_files(["sources/LlmTaskRunner.swift", "sources/GenAiInferenceError.swift"])

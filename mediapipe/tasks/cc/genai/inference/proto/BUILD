@@ -31,3 +31,9 @@ mediapipe_proto_library(
     srcs = ["llm_params.proto"],
     deps = [":transformer_params_proto"],
 )
+
+mediapipe_proto_library(
+    name = "llm_file_metadata_proto",
+    srcs = ["llm_file_metadata.proto"],
+    deps = [":llm_params_proto"],
+)
