@@ -14,9 +14,7 @@
 
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
 
-package(default_visibility = [
-    "//mediapipe/tasks/cc/core:__subpackages__",
-])
+package(default_visibility = ["//mediapipe/tasks:internal"])
 
 cc_library(
     name = "logging_client",
@@ -40,5 +38,8 @@ cc_library(
 cc_library(
     name = "tasks_logger",
     hdrs = ["tasks_logger.h"],
-    deps = ["//mediapipe/framework:timestamp"],
+    deps = [
+        "//mediapipe/framework:timestamp",
+        "//mediapipe/tasks/cc/core:host_environment",
+    ],
 )
